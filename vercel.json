@@ -1,6 +1,7 @@
 {
   "rewrites": [
-    { "source": "/case-study/:slug", "destination": "/" }
+    { "source": "/case-study/:slug", "destination": "/" },
+    { "source": "/writing/:slug", "destination": "/" }
   ],
   "crons": [
     {

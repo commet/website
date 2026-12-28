@@ -1,8 +1,4 @@
 .git
-.impeccable
-PRODUCT.md
-DESIGN.md
-README.md
 node_modules
-scripts
-*.md
+# 글 본문(src/writing/*.md)은 빌드에 필요하므로 맨 위의 문서만 뺀다.
+/*.md

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLang } from "../LangContext";
-import { Arrow, Link } from "./Site";
+import Cover from "./Cover";
+import { Contact, Link } from "./Site";
 
 const NB = " ";
 const content = {
@@ -304,17 +305,14 @@ export default function CaseStudy({ id }) {
       document.getElementById(target)?.scrollIntoView({ behavior: "instant" });
   }, [id, lang]);
   return (
-    <article className="case shell">
+    <>
+    <article>
+      <Cover tone="wine" title={c.title}>
+        <p>{c.subtitle}</p>
+        <p>{c.meta}</p>
+      </Cover>
+      <div className="case">
       <header className="case-header">
-        <a href="/#work" className="back-link">
-          <Arrow />
-          {kr ? "프로젝트로 돌아가기" : "Back to the work"}
-        </a>
-        <div className="case-title-row">
-          <h1>{c.title}</h1>
-          <p>{c.meta}</p>
-        </div>
-        <h2>{c.subtitle}</h2>
         <dl className="case-facts">
           {c.facts.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
         </dl>
@@ -333,9 +331,7 @@ export default function CaseStudy({ id }) {
       >
         {c.sections.map((s, i) => (
           <a href={`#${s.id || `chapter-${i}`}`} key={s.nav}>
-            <span className="case-no">{String(i + 1).padStart(2, "0")}</span>
             {s.nav}
-            <Arrow />
           </a>
         ))}
       </nav>
@@ -346,7 +342,7 @@ export default function CaseStudy({ id }) {
           key={s.nav}
         >
           <div className="case-section-copy">
-            <h2><span className="case-no">{String(i + 1).padStart(2, "0")}</span>{s.title}</h2>
+            <h2>{s.title}</h2>
             <dl className="case-facts">
               {s.rows.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
             </dl>
@@ -380,7 +376,6 @@ export default function CaseStudy({ id }) {
                 <span>{s.caption}</span>
                 <Link href={s.image} target="_blank" rel="noopener noreferrer">
                   {kr ? "크게 보기" : "Full image"}
-                  <Arrow external />
                 </Link>
               </figcaption>
             </figure>
@@ -406,7 +401,7 @@ export default function CaseStudy({ id }) {
         </dl>
 
         <a
-          className="text-link"
+          className="go"
           href={id === "fsk" ? "/case-study/strix" : "/case-study/fsk"}
         >
           {kr
@@ -416,9 +411,11 @@ export default function CaseStudy({ id }) {
             : id === "fsk"
               ? "Read about adoption at SK On"
               : "Explore logistics AX at FSK"}
-          <Arrow />
         </a>
       </section>
+      </div>
     </article>
+    <Contact />
+    </>
   );
 }
