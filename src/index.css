@@ -105,6 +105,7 @@ html.is-en #root { visibility: hidden; }
 .case-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 24px; padding: clamp(56px, 9vh, 110px) 0; }
 .case-facts { display: grid; gap: 18px; }
 .case-facts div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; font-size: 18px; line-height: 1.68; letter-spacing: -.02em; }
+:lang(en) .case-facts div { grid-template-columns: 116px minmax(0, 1fr); }
 .case-facts dt { font-weight: 750; color: var(--wine); }
 .case-facts b { font-weight: 750; }
 .case-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-content: start; }
@@ -132,14 +133,18 @@ html.is-en #root { visibility: hidden; }
   .bar nav, .bar-over { font-size: 15.5px; gap: 15px; }
   .bar a, .bar button { white-space: nowrap; }
   :lang(en) .bar nav, :lang(en) .bar-over { font-size: 14px; gap: 12px; }
-  .bar a[href="/#fde"], .bar a[href="/#work"] { display: none; }
+  .bar a[href="/#fde"], :lang(en) .bar a[href="/#community"] { display: none; }
   .cover { min-height: 66svh; padding-bottom: 36px; }
   .prose p, .prose li { font-size: 17.5px; }
   .ax-map-flow, .case-header, .case-section-copy, .case-closing, .next { grid-template-columns: minmax(0, 1fr); }
   .case-closing .go { grid-column: 1; }
   .case-facts div { grid-template-columns: 68px minmax(0, 1fr); font-size: 16.5px; }
+  :lang(en) .case-facts div { grid-template-columns: 96px minmax(0, 1fr); }
+  .case-metrics { gap: 14px; }
+  .case-metrics dd { font-size: min(6.4vw, 30px); white-space: nowrap; }
   .case-section { gap: 32px; }
   .prose figure { margin-inline: calc(var(--gap) * -1); max-width: none; }
   .bars dl div { grid-template-columns: 1fr; gap: 4px; }
+  .contact h2 { font-size: min(8vw, 40px); }
   .contact footer span { width: 100%; }
 }
