@@ -105,20 +105,20 @@ const content = {
         ["Status", <><b>Control tower deployed</b>; order integration for documents in build and validation</>],
       ],
       highlights: [
-        ["52%", "Fewer arrival estimates off by 6+ days (KPI)"],
+        ["52%", "Fewer arrival estimates off by more than 6 days (KPI)"],
         ["90%+", "Document straight-through processing"],
         ["99.5%", "Document reading accuracy"],
       ],
       sections: [
         {
           id: "planning",
-          title: "Why a three-day release delay can cost a week",
-          nav: "Release delays and arrival",
+          title: "Why shipping out three days late means arriving seven days late",
+          nav: "Late departures and arrival",
           rows: [
             ["Context", <>On a weekly service, <b>missing the cutoff means waiting for next week&apos;s ship</b></>],
-            ["Problem", <>A release delay alone does not tell you the arrival date</>],
-            ["What I did", <>A simulator that <b>finds the sailing still available and recalculates the arrival range</b> when the release date moves</>],
-            ["Example", <>Below, a three-day release delay moves the cargo to the next sailing and <b>arrival by seven days</b> (example data)</>],
+            ["Problem", <>Knowing how many days late the cargo left does not tell you when it will arrive</>],
+            ["What I did", <>A simulator that <b>finds the sailing still available and recalculates the arrival range</b> when the departure date moves</>],
+            ["Example", <>Below, leaving three days late puts the cargo on the next sailing and <b>delays arrival by seven days</b> (example data)</>],
           ],
           image: "/images/work/sailing-delay.webp",
           caption: "Actual product with example sailings. Ocean transit, port dwell, and inland delivery are shown separately.",
@@ -130,7 +130,7 @@ const content = {
           nav: "Arrival estimates and monitoring",
           rows: [
             ["Context", <>A vessel position is only part of the picture; port dwell and inland delivery come after</>],
-            ["Problem", <>Carrier ETAs given at booking <b>missed by more than six days about three times in ten</b>. That share was the client&apos;s KPI</>],
+            ["Problem", <>Carrier ETAs given at booking <b>were off by more than six days about three times in ten</b>. The client tracks this share as a KPI</>],
             ["What I did", <>Corrected arrival estimates against past shipment records and <b>kept planned dates apart from estimates</b>, showing arrival as a range</>],
             ["Screen", <>Routes, weather risk, port dwell, and inland delivery on one map; gaps in evidence stay visible</>],
           ],
@@ -138,7 +138,7 @@ const content = {
           caption: "The control tower showing shipment routes and weather risk",
           state: "Control tower built and deployed / Prediction evaluated separately",
           metrics: [
-            ["52%", "KPI: fewer estimates off by 6+ days (29.7% to 14.3%)"],
+            ["52%", "KPI: fewer estimates off by more than 6 days (29.7% to 14.3%)"],
             ["42%", "Lower average arrival error (4.51 to 2.61 days)"],
             ["523", "Past shipment records used to check"],
           ],
@@ -151,8 +151,8 @@ const content = {
           rows: [
             ["Context", <>Tracing 32 workflow problems led to <b>one common cause: document entry</b></>],
             ["Problem", <>Emailed documents come in every format; after typing values in, the source, codes, and duplicate orders still need checking</>],
-            ["What I did", <>AI reads the values and shows them <b>beside the source</b>; <b>operators fix and approve only the mismatches</b></>],
-            ["Flow", <>Read attachments → compare with source → check values and codes → check existing orders → approve → create the order in KEROL</>],
+            ["What I did", <>AI reads the values and shows them <b>beside the source</b>; <b>operators correct only what does not match</b>, then approve</>],
+            ["Flow", <>Read attachments → compare with source → check values and codes → check existing orders → approve → create the order in KEROL, the logistics system</>],
           ],
           image: "/images/fsk/document-review.webp",
           caption: "Review screen comparing extracted values with the source",
@@ -170,9 +170,9 @@ const content = {
           nav: "Reconciliation",
           rows: [
             ["Context", <>Reconciliation takes more than putting two amounts side by side</>],
-            ["Problem", <>When the accounting basis and settlement status differ, <b>you cannot tell why a number changed</b></>],
+            ["Problem", <>When totals are grouped differently or settlement status differs, <b>you cannot tell why a number changed</b></>],
             ["What I did", <>A workflow to review reconciliation results with evidence and organize operator follow-up</>],
-            ["Rule", <><b>Money actually received stays distinguishable from a reclassification</b></>],
+            ["Rule", <><b>Shows whether money actually came in or a category was corrected</b></>],
           ],
           state: "Reconciliation and review workflow designed and implemented",
         },
@@ -245,13 +245,13 @@ const content = {
       meta: "SK On / Corporate strategy / 2024",
       facts: [
         ["Where", <>SK On Strategy Division, internal project</>],
-        ["My role", <>Design and build, security and adoption review, executive briefings, training and rollout</>],
+        ["My role", <>Design and build, security and rollout agreements, executive briefings, training and rollout</>],
         ["Stack", <>Lightweight local LLM with document search (LangChain RAG), Office integration (VBA)</>],
       ],
       highlights: [
-        ["~50%", "Less time drafting planning documents"],
+        ["~50%", "Less time drafting planning documents (average)"],
         ["600+", "System registrations"],
-        ["~30", "Daily users in the Strategy Division"],
+        ["~30", "Regular users in the Strategy Division"],
       ],
       sections: [
         {
@@ -270,15 +270,15 @@ const content = {
           rows: [
             ["Principle", <><b>Keep the way people work</b>; call AI from the tools they use every day</>],
             ["What I did", <>VBA and an internal API call AI from recurring tasks in Excel, Word, and Outlook</>],
-            ["Adoption", <>Explained function, cost, and usage to executives; <b>training and feedback carried it into daily use</b></>],
+            ["Adoption", <>Explained function, cost, and usage to executives; <b>training and feedback led to actual use</b></>],
           ],
         },
         {
           title: "Spreading through internal training",
           nav: "Rollout and results",
           rows: [
-            ["Result", <><b>Planning documents drafted in about half the time</b></>],
-            ["Use", <>About 30 daily users in the Strategy Division, 600+ registered</>],
+            ["Result", <><b>Planning documents drafted in about half the time on average</b></>],
+            ["Use", <>About 30 regular users in the Strategy Division, 600+ registered</>],
             ["Reach", <>Featured on SK Group&apos;s mySUNI as a case and course, <b>seen by 1,000+</b></>],
           ],
           image: "/images/strix-video.webp",
@@ -286,9 +286,9 @@ const content = {
           metricsNote: "Figures describe the period of the original rollout. Registrations and learning reach are not added together as active users.",
         },
       ],
-      closingTitle: "From code to security review and training",
+      closingTitle: "From building to security approval and training",
       closingRows: [
-        ["Lesson", <>Building a product and <b>getting it used inside an organization</b> need separate design</>],
+        ["Lesson", <>Building a product and <b>getting it used inside an organization</b> each need their own design</>],
         ["Next", <>That experience led to enterprise AX engagements</>],
       ],
     },
@@ -369,7 +369,7 @@ export default function CaseStudy({ id }) {
                       ? 1000
                       : s.image.includes("document-review")
                         ? 1280
-                        : 1172
+                        : 812
                 }
               />
               <figcaption>

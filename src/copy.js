@@ -2,7 +2,7 @@
 export const COPY = {
   kr: {
     hero: {
-      who: "이예찬입니다. 카투사 통역병을 했고, 요즘은 기업에서 AX와 FDE 일을 합니다.",
+      who: "이예찬입니다. 카투사 통역병을 했고, 요즘은 고객사에 들어가 AI로 업무를 바꾸는 일(AX, FDE)을 합니다.",
       a: ["“사실 한국군은", "우리의 의도를 A로", "이해하고 있는데,"],
       b: ["우리 미군의", "진짜 의도는 B야”"],
       after: "통역병 때, 회의 전에 참석자들이 물 마시고 쉬는 시간이면 말을 걸었습니다. 점차 라포가 쌓이다 보니 이런 이야기까지 들을 수 있었습니다.",
@@ -21,8 +21,8 @@ export const COPY = {
     pairs: [
       {
         id: "scope",
-        from: { label: "물류기업에서 받은 처음 요청", word: ["선박", "자동 부킹"], body: "개발도 마쳤지만, 운영 이후까지 책임질 수 없다고 판단했습니다." },
-        to: { label: "책임질 수 있는 범위", word: ["빈 자리", "자동 알림"], body: "자동화의 범위는 책임질 수 있는 만큼만 넓힙니다. 같은 원칙으로 에이전트마다 자율 실행, 승인 후 실행, 알림만 전송으로 권한 범위를 나눴습니다.", link: "첫 프로젝트에서 배운 열한 가지", href: "/writing/first-fde-project" },
+        from: { label: "물류기업에서 받은 첫 요청", word: ["선박", "자동 부킹"], body: "개발도 마쳤지만, 운영 이후까지 책임질 수 없다고 판단했습니다." },
+        to: { label: "책임질 수 있는 범위", word: ["빈 자리", "자동 알림"], body: "배에 자리가 나면 알리기만 합니다. 자동화의 범위는 책임질 수 있는 만큼만 넓힙니다. 같은 원칙으로 에이전트마다 자율 실행, 승인 후 실행, 알림만 전송으로 권한 범위를 나눴습니다.", link: "첫 프로젝트에서 배운 열한 가지", href: "/writing/first-fde-project" },
       },
       {
         id: "cause",
@@ -60,9 +60,9 @@ export const COPY = {
   },
   en: {
     hero: {
-      who: "I’m Yaechan Lee, once a KATUSA interpreter, now doing AX and FDE work.",
-      a: ["“The Korean side", "takes our intent", "to be A."],
-      b: ["What we Americans", "really mean is B.”"],
+      who: "I’m Yaechan Lee, once an interpreter with the U.S. Army in Korea. Now I work inside client companies, bringing AI into their work (FDE).",
+      a: ["“The Korean side", "actually thinks", "we mean A,"],
+      b: ["but we Americans", "really mean B.”"],
       after: "As an interpreter I talked with attendees during the water break before each meeting. Once they trusted me, I began to hear things like this.",
       link: "From interpreter to FDE",
     },
@@ -71,32 +71,32 @@ export const COPY = {
       told: "So I translate that task into each group’s language, in one shared frame.",
       rows: [
         { from: ["Executives say", "the decision"], to: ["For executives", "a decision to make now"] },
-        { from: ["IT says", "the system"], to: ["For IT", "fields and interfaces to open"] },
-        { from: ["Operations say", "how will my work change?"], to: ["For operations", "less retyping, only approval"] },
+        { from: ["IT says", "moving the system"], to: ["For IT", "fields and interfaces to open"] },
+        { from: ["Operations asks", "how will my work change?"], to: ["For operations", "less retyping, only approvals"] },
       ],
       link: "The map I made instead of a report",
     },
     pairs: [
       {
         id: "scope",
-        from: { label: "The first request from a logistics company", word: ["Book ships", "automatically"], body: "I finished building it, then judged that I could not answer for it after launch." },
-        to: { label: "What I could answer for", word: ["Alert on", "open space"], body: "I widen automation only as far as I can answer for it. By the same rule, every agent either runs on its own, runs after approval, or only sends an alert.", link: "Eleven lessons from my first project", href: "/writing/first-fde-project" },
+        from: { label: "The first request from a logistics company", word: ["Auto-book", "vessel space"], body: "I finished building it, but judged that I could not take responsibility for it after launch." },
+        to: { label: "What I could take responsibility for", word: ["Alert when", "space opens"], body: "I widen automation only as far as I can take responsibility for it. By the same rule, every agent either runs on its own, runs after approval, or only sends an alert.", link: "Eleven lessons from my first project", href: "/writing/first-fde-project" },
       },
       {
         id: "cause",
-        from: { label: "Where most requests came from", word: ["Shipment", "monitoring"], count: "8", body: "Eight of the 32 tasks people raised were here." },
+        from: { label: "The stage with the most tasks", word: ["Shipment", "monitoring"], count: "8", body: "Of the 32 tasks people raised, eight were here." },
         to: { label: "Where the trouble began", word: ["Writing", "the B/L"], count: "3", body: "The bill of lading is the transport document written for every shipment. Only three tasks came from it. Problems surface long after their cause, so I worked back toward it.", link: "The FSK L&S logistics case", href: "/case-study/fsk" },
       },
     ],
     fde: {
       id: "fde",
-      label: "What I hear most when I explain FDE",
+      label: "What I hear most when I explain what an FDE is",
       word: ["“Isn’t that", "what we", "already do?”"],
       body: "It is not wrong. So instead of definitions I read job postings: 8,862 of them, from 338 companies.",
       found: "What the postings say",
       heads: ["Developer", "FDE"],
       rows: [["Ask for code review", "20%", "7%"], ["Ask for prototypes", "34%", "65%"]],
-      after: "Pay is about the same as a developer's. It is a different job, not a higher rank, so it is not a better position for everyone.",
+      after: "Pay is about the same as a developer’s. It is a different job rather than a more senior one, so it does not suit everyone.",
       link: "Read the job-post study",
     },
     write: { title: "Writing" },
@@ -104,7 +104,7 @@ export const COPY = {
       title: "Cases",
       rows: [
         ["FSK L&S", "Shipment monitoring and document automation for a logistics company", "/case-study/fsk"],
-        ["STRIX", "A strategy team's tool that grew into an internal AI system at SK On", "/case-study/strix"],
+        ["STRIX", "A strategy team’s tool that grew into an internal AI system at SK On", "/case-study/strix"],
       ],
     },
     meet: {
@@ -114,6 +114,6 @@ export const COPY = {
         ["FDEthon", "A hackathon where teams listen to a client, define the problem, build a solution, and present it. Held at Sogang University on December 5, 2026."],
       ],
     },
-    me: { title: ["If you face similar questions,", "feel free to talk to me."], call: "Book a 15-minute call" },
+    me: { title: ["If you are working on similar problems,", "come and talk to me."], call: "Book a 15-minute call" },
   },
 };

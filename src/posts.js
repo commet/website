@@ -1,6 +1,6 @@
 // 글마다 제목은 본인 원문에서 가져왔다. 본문은 src/writing/<slug>.md 에 있다.
 export const POSTS = [
-  { slug: "fde-job-posts", title: "그거 원래 우리가 하던 일 아닌가요?", en: "Isn’t that what we already do?", note: "FDE 채용 공고 8,862건 분석", noteEn: "8,862 FDE job posts, compared", date: "2026" },
+  { slug: "fde-job-posts", title: "그거 원래 우리가 하던 일 아닌가요?", en: "Isn’t that what we already do?", note: "회사 338곳의 채용 공고 8,862건 분석", noteEn: "8,862 job posts from 338 companies", date: "2026" },
   { slug: "first-fde-project", title: "FDE로서 첫 프로젝트를 마쳤습니다", en: "Finishing my first project as an FDE", note: "물류기업에서 배운 열한 가지", noteEn: "Eleven lessons from a logistics company", date: "2026년 11월" },
   { slug: "interpreter", title: "이 통역 능력이 제 평생의 자산이 되었습니다", en: "What interpreting taught me", note: "통역병, 전략기획, 그리고 FDE", noteEn: "Army interpreter, strategy, then FDE", date: "2026" },
   { slug: "no-more-reports", title: "보고서를 쓰지 않기로 했습니다", en: "I decided to stop writing reports", note: "대표, DT, 현업이 함께 보는 AX 지도", noteEn: "One AX map for executives, IT, and operations", date: "2026" },

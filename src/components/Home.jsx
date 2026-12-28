@@ -94,7 +94,7 @@ export default function Home() {
               <ul className="titles">
                 {s.slugs.map((slug) => {
                   const p = POSTS.find((x) => x.slug === slug);
-                  return <li key={slug}><a href={`/writing/${slug}`}><b>{kr ? p.title : p.en}</b><span>{kr ? p.note : p.noteEn}</span></a></li>;
+                  return <li key={slug}><a href={`/writing/${slug}`}><b>{kr ? p.title : p.en}</b><span>{kr ? p.note : `${p.noteEn} (in\u00a0Korean)`}</span></a></li>;
                 })}
               </ul>
             </section>

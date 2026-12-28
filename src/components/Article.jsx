@@ -120,10 +120,10 @@ export default function Article({ slug }) {
   return (
     <>
       <article lang="ko">
-        <Cover tone="wine" title={post.title}>
-          <p>{post.note}</p>
-          <p>이예찬, {post.date}</p>
-          {!kr && <p lang="en">This article is available in Korean only.</p>}
+        <Cover tone="wine" title={kr ? post.title : post.en} lang={kr ? undefined : "en"}>
+          <p>{kr ? post.note : post.noteEn}</p>
+          <p>{kr ? `이예찬, ${post.date}` : `Yaechan Lee, ${post.date.slice(0, 4)}`}</p>
+          {!kr && <p>This article is in Korean.</p>}
         </Cover>
         <div className="prose">
           {blocks(TEXTS[`../writing/${slug}.md`]).map((b, i) => {
@@ -139,7 +139,7 @@ export default function Article({ slug }) {
       <nav className="next is-pink" aria-label={kr ? "이어서 읽을 글" : "More writing"}>
         <h2>{kr ? "이어서 읽을 글" : "Read next"}</h2>
         <ul className="titles">
-          {next.map((p) => <li key={p.slug}><a href={`/writing/${p.slug}`}><b>{kr ? p.title : p.en}</b><span>{kr ? p.note : p.noteEn}</span></a></li>)}
+          {next.map((p) => <li key={p.slug}><a href={`/writing/${p.slug}`}><b>{kr ? p.title : p.en}</b><span>{kr ? p.note : `${p.noteEn} (in\u00a0Korean)`}</span></a></li>)}
         </ul>
       </nav>
       <Contact />
