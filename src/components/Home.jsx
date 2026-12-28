@@ -48,20 +48,22 @@ export default function Home() {
         <b className="letter" aria-hidden="true">B</b>
       </Face>
 
-      {tongue.say.map((s, i) => (
-        <Face key={s.who} id={i ? undefined : "language"} tone={i % 2 ? "wine" : "pink"} name="say">
-          <p className="top">{tongue.lead}</p>
-          <h2><span className="ask">{s.who}</span> <span className={s.word.length > 1 ? "word word-wide" : "word"}><Lines of={s.word} /></span>{s.tail && <span className="ask tail">{s.tail}</span>}</h2>
-          <div className="foot-note">
-            <p><b>{tongue.task}</b>{s.body}</p>
-            {i === 2 && <Go href="/writing/no-more-reports">{tongue.link}</Go>}
-          </div>
+      {[["pink", "from", tongue.said], ["wine", "to", tongue.told]].map(([tone, side, lead]) => (
+        <Face key={side} id={side === "from" ? "language" : undefined} tone={tone} name="say">
+          <h2>{lead}</h2>
+          <dl>
+            {tongue.rows.map(({ [side]: [who, word, tail] }) => (
+              <div key={who}><dt>{who}</dt><dd><b>‘{word}’</b>{tail}</dd></div>
+            ))}
+          </dl>
+          {side === "to" && <Go href="/writing/no-more-reports">{tongue.link}</Go>}
         </Face>
       ))}
 
       {pairs.flatMap(({ id, from, to }) => [["wine", from], ["pink", to]].map(([tone, p]) => (
-        <Face key={p.label} id={p === from ? id : undefined} tone={tone} name="pair">
+        <Face key={p.label} id={p === from ? id : undefined} tone={tone} name={p.count ? "pair" : "pair is-low"}>
           <h2><span className="ask">{p.label}</span> <span className="word"><Lines of={p.word} /></span></h2>
+          {p.count && <b className="count" aria-hidden="true">{p.count}</b>}
           <div className="foot-note">
             <p>{p.body}</p>
             {p.href && <Go href={p.href}>{p.link}</Go>}
@@ -69,7 +71,7 @@ export default function Home() {
         </Face>
       )))}
 
-      <Face id="fde" tone="wine" name="pair">
+      <Face id="fde" tone="wine" name="pair is-low">
         <h2><span className="ask">{fde.label}</span> <span className="word word-long"><Lines of={fde.word} /></span></h2>
         <div className="foot-note"><p>{fde.body}</p></div>
       </Face>
