@@ -6,6 +6,7 @@ import { Contact, Go, Lines, Link } from "./Site";
 import "./Home.css";
 
 // 글자는 창에 고정하고 색 바탕만 밀어 올린다. 바탕이 지나간 자리에서 말이 바뀐다.
+// 분홍은 처음 들은 말, 와인은 풀어낸 말이다. 같은 색이 잇따르면 경계가 사라져 두 장면의 글이 섞여 보인다.
 function Face({ tone, first, id, name, label, children }) {
   return (
     <section id={id} className={`face is-${tone}${first ? " face-first" : ""}${name ? ` face-${name}` : ""}`} aria-label={label}>
@@ -60,7 +61,7 @@ export default function Home() {
         </Face>
       ))}
 
-      {pairs.flatMap(({ id, from, to }) => [["wine", from], ["pink", to]].map(([tone, p]) => (
+      {pairs.flatMap(({ id, from, to }) => [["pink", from], ["wine", to]].map(([tone, p]) => (
         <Face key={p.label} id={p === from ? id : undefined} tone={tone} name={p.count ? "pair" : "pair is-low"}>
           <h2><span className="ask">{p.label}</span> <span className="word"><Lines of={p.word} /></span></h2>
           {p.count && <b className="count" aria-hidden="true">{p.count}</b>}
@@ -71,11 +72,11 @@ export default function Home() {
         </Face>
       )))}
 
-      <Face id="fde" tone="wine" name="pair is-low">
+      <Face id="fde" tone="pink" name="pair is-low">
         <h2><span className="ask">{fde.label}</span> <span className="word word-long"><Lines of={fde.word} /></span></h2>
         <div className="foot-note"><p>{fde.body}</p></div>
       </Face>
-      <Face tone="pink" name="pair">
+      <Face tone="wine" name="pair">
         <h2 className="ask">{fde.found}</h2>
         <table>
           <thead><tr><td /><th scope="col">{fde.heads[0]}</th><th scope="col">{fde.heads[1]}</th></tr></thead>
@@ -84,7 +85,7 @@ export default function Home() {
         <div className="foot-note"><p>{fde.after}</p><Go href="/writing/fde-job-posts">{fde.link}</Go></div>
       </Face>
 
-      <section id="writing" className="plain is-wine">
+      <section id="writing" className="plain is-pale">
         <h2>{c.write.title}</h2>
         <div>
           {SHELVES.map((s) => (

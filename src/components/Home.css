@@ -1,4 +1,4 @@
-.face { position: relative; height: 165vh; height: 165svh; clip-path: inset(0); }
+.face { position: relative; height: 150vh; height: 150svh; clip-path: inset(0); }
 .face-first { height: 58vh; height: 58svh; }
 .face-in { position: fixed; inset: 0 0 auto; height: 100vh; height: 100svh; padding: 104px var(--gap) 44px; }
 .ln { display: block; }
@@ -14,6 +14,7 @@
 .face h2 { font: 700 clamp(26px, 2.7vw, 54px)/1.35 Batang, serif; letter-spacing: -.045em; text-wrap: balance; }
 .face-say dl { position: absolute; left: var(--gap); right: var(--gap); bottom: 88px; }
 .face-say dl > div { display: grid; grid-template-columns: 17% 1fr; align-items: baseline; height: min(19vh, 15vw); font: 700 clamp(20px, 2vw, 40px)/1.2 Batang, serif; letter-spacing: -.045em; }
+.face-say dd { text-wrap: balance; }
 .face-say dd b { font-size: clamp(38px, min(5.3vw, 10vh), 112px); letter-spacing: -.06em; margin-right: .08em; }
 .face-say .go { position: absolute; left: var(--gap); bottom: 40px; font-size: clamp(17px, 1.35vw, 24px); }
 .face-pair h2 { position: absolute; left: var(--gap); top: 104px; }
@@ -71,7 +72,7 @@
   .line-b { bottom: 5svh; }
 }
 /* 낮은 창에서는 글이 다 들어가지 않으므로 고정하지 않고 차례로 펼친다. */
-@media (max-height: 520px) {
+@media print, (max-height: 520px) {
   .face, .face-first { height: auto; }
   .face-in { position: relative; height: auto; min-height: 100vh; }
   .face-in > * { position: static !important; translate: none !important; }

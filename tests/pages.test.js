@@ -25,3 +25,9 @@ test("없는 주소는 어느 쪽으로도 읽지 않는다", () => {
   assert.equal(post, undefined);
   assert.equal(caseId, undefined);
 });
+test("쓰인 글자가 모두 글꼴에 들어 있다", () => {
+  const letters = new Set(readFileSync(at("tools/font-letters.txt"), "utf8"));
+  const files = readdirSync(at("src"), { recursive: true }).filter((f) => /\.(jsx?|md)$/.test(f));
+  const missing = new Set(files.flatMap((f) => [...readFileSync(at(`src/${f}`), "utf8")]).filter((c) => c >= " " && !letters.has(c)));
+  assert.deepEqual([...missing], [], "tools/subset-font.py 를 다시 돌린다");
+});
