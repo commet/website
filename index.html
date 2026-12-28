@@ -4,28 +4,32 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fcfcfc" />
-    <title>이예찬 | AI 사업과 제품 개발</title>
+    <meta name="theme-color" content="#f4b9c5" />
+    <title>이예찬 | FDE와 AX, 현장에서 배운 것</title>
     <meta
       name="description"
-      content="기업 AI 전환(AX) 사업을 이끌며 직접 설계하고 개발하는 이예찬입니다. 물류기업 FSK L&S의 운송 관제와 서류 처리, SK On STRIX, 약방과 Argus, Beyond Deploy 활동을 소개합니다."
+      content="FDE와 AX가 궁금한 분들을 위해 이예찬이 현장에서 몸으로 부딪히며 배운 것을 적어 둡니다. FDE 채용 공고 분석, 첫 프로젝트에서 배운 열한 가지, 회사에서 AI를 쓰기 시작할 때 읽을 글."
     />
     <link rel="canonical" href="https://yclee.today/" />
     <meta
       property="og:title"
-      content="이예찬 Yaechan Lee | Enterprise AI and product development"
+      content="이예찬 | FDE와 AX, 현장에서 배운 것"
     />
     <meta
       property="og:description"
-      content="AI 사업을 이끌고, 제품을 직접 만듭니다. 물류기업 FSK L&S의 운송 관제와 문서 자동화, SK On STRIX, 약방과 Argus를 설계하고 구현했습니다."
+      content="FDE와 AX가 궁금한 분들을 위해 이예찬이 현장에서 몸으로 부딪히며 배운 것을 적어 둡니다. FDE 채용 공고 분석, 첫 프로젝트에서 배운 열한 가지, 회사에서 AI를 쓰기 시작할 때 읽을 글."
     />
     <meta property="og:image" content="https://yclee.today/og-image.png" />
-    <meta property="og:image:alt" content="이예찬 Yaechan Lee. AI 사업을 이끌고, 제품을 직접 만듭니다." />
+    <meta property="og:image:alt" content="사실 한국군은 우리의 의도를 A로 이해하고 있는데, 우리 미군의 진짜 의도는 B야. 위는 A, 아래는 B인 글자 하나." />
     <meta property="og:url" content="https://yclee.today/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // 빌드할 때 넣어 둔 한국어 화면이 영어로 보던 분께 잠깐 비치지 않게 한다.
+      try { if (localStorage.getItem("yclee-language") === "en") document.documentElement.classList.add("is-en"); } catch { /* 저장소가 없으면 그대로 둔다. */ }
+    </script>
     <link
       rel="preload"
       href="/fonts/pretendard-variable.woff2"
@@ -33,14 +37,16 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/gowun-batang-site.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body id="top">
     <div id="root"></div>
-    <noscript
-      >이예찬 Yaechan Lee. AI 사업과 제품 개발. 연락:
-      <a href="mailto:yclee913@gmail.com">yclee913@gmail.com</a>. 이 사이트의
-      프로젝트를 보려면 JavaScript가 필요합니다.</noscript
-    >
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

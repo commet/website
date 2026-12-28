@@ -1,10 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import intelligence from './api/intelligence.js'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), {
+  plugins: [react(), {
     name: 'local-intelligence-api',
     configureServer(server) {
       server.middlewares.use('/api/intelligence', async (req, res) => {

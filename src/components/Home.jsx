@@ -1,0 +1,112 @@
+import { useEffect, useRef } from "react";
+import { useLang } from "../LangContext";
+import { COPY } from "../copy";
+import { POSTS, SHELVES } from "../posts";
+import { Contact, Go, Lines, Link } from "./Site";
+import "./Home.css";
+
+// 글자는 창에 고정하고 색 바탕만 밀어 올린다. 바탕이 지나간 자리에서 말이 바뀐다.
+function Face({ tone, first, id, name, label, children }) {
+  return (
+    <section id={id} className={`face is-${tone}${first ? " face-first" : ""}${name ? ` face-${name}` : ""}`} aria-label={label}>
+      <div className="face-in">{children}</div>
+    </section>
+  );
+}
+// 고정된 글자 속 단추로 키보드가 옮겨 가면 그 바탕이 창을 채우는 자리로 간다.
+function useFocusFace(root) {
+  useEffect(() => {
+    const node = root.current;
+    const onFocus = (e) => {
+      const face = e.target.closest(".face");
+      if (!face || !e.target.matches(":focus-visible")) return;
+      const { top, bottom } = face.getBoundingClientRect();
+      if (top > 1 || bottom < window.innerHeight) window.scrollTo({ top: top + window.scrollY, behavior: "instant" });
+    };
+    node.addEventListener("focusin", onFocus);
+    return () => node.removeEventListener("focusin", onFocus);
+  }, [root]);
+}
+
+export default function Home() {
+  const { lang } = useLang();
+  const kr = lang === "kr";
+  const c = COPY[lang];
+  const root = useRef(null);
+  useFocusFace(root);
+  const { hero, tongue, pairs, fde } = c;
+  return (
+    <div ref={root} className="home">
+      <Face tone="pink" first name="a">
+        <h1 className="line line-a"><Lines of={hero.a} /></h1>
+        <p className="who">{hero.who}</p>
+        <b className="letter" aria-hidden="true">A</b>
+      </Face>
+      <Face tone="wine" name="b">
+        <p className="after">{hero.after}<Go href="/writing/interpreter">{hero.link}</Go></p>
+        <p className="line line-b"><Lines of={hero.b} /></p>
+        <b className="letter" aria-hidden="true">B</b>
+      </Face>
+
+      {tongue.say.map((s, i) => (
+        <Face key={s.who} id={i ? undefined : "language"} tone={i % 2 ? "wine" : "pink"} name="say">
+          <p className="top">{tongue.lead}</p>
+          <h2><span className="ask">{s.who}</span> <span className={s.word.length > 1 ? "word word-wide" : "word"}><Lines of={s.word} /></span>{s.tail && <span className="ask tail">{s.tail}</span>}</h2>
+          <div className="foot-note">
+            <p><b>{tongue.task}</b>{s.body}</p>
+            {i === 2 && <Go href="/writing/no-more-reports">{tongue.link}</Go>}
+          </div>
+        </Face>
+      ))}
+
+      {pairs.flatMap(({ id, from, to }) => [["wine", from], ["pink", to]].map(([tone, p]) => (
+        <Face key={p.label} id={p === from ? id : undefined} tone={tone} name="pair">
+          <h2><span className="ask">{p.label}</span> <span className="word"><Lines of={p.word} /></span></h2>
+          <div className="foot-note">
+            <p>{p.body}</p>
+            {p.href && <Go href={p.href}>{p.link}</Go>}
+          </div>
+        </Face>
+      )))}
+
+      <Face id="fde" tone="wine" name="pair">
+        <h2><span className="ask">{fde.label}</span> <span className="word word-long"><Lines of={fde.word} /></span></h2>
+        <div className="foot-note"><p>{fde.body}</p></div>
+      </Face>
+      <Face tone="pink" name="pair">
+        <h2 className="ask">{fde.found}</h2>
+        <table>
+          <thead><tr><td /><th scope="col">{fde.heads[0]}</th><th scope="col">{fde.heads[1]}</th></tr></thead>
+          <tbody>{fde.rows.map(([n, a, b]) => <tr key={n}><th scope="row">{n}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+        <div className="foot-note"><p>{fde.after}</p><Go href="/writing/fde-job-posts">{fde.link}</Go></div>
+      </Face>
+
+      <section id="writing" className="plain is-wine">
+        <h2>{c.write.title}</h2>
+        <div>
+          {SHELVES.map((s) => (
+            <section key={s.en}>
+              <h3>{kr ? s.kr : s.en}</h3>
+              <ul className="titles">
+                {s.slugs.map((slug) => {
+                  const p = POSTS.find((x) => x.slug === slug);
+                  return <li key={slug}><a href={`/writing/${slug}`}><b>{kr ? p.title : p.en}</b><span>{kr ? p.note : p.noteEn}</span></a></li>;
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+      <section id="work" className="plain is-pink">
+        <h2>{c.work.title}</h2>
+        <ul className="titles">{c.work.rows.map(([n, t, href]) => <li key={n}><a href={href}><b>{n}</b><span>{t}</span></a></li>)}</ul>
+      </section>
+      <section id="community" className="plain is-pink">
+        <h2>{c.meet.title}</h2>
+        <ul className="titles">{c.meet.rows.map(([n, t, href]) => <li key={n}>{href ? <Link href={href}><b>{n}</b><span>{t}</span></Link> : <div><b>{n}</b><span>{t}</span></div>}</li>)}</ul>
+      </section>
+      <Contact />
+    </div>
+  );
+}
