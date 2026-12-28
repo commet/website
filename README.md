@@ -24,7 +24,7 @@ React와 Vite를 씁니다. 한국어가 기본이고 영어로 바꿀 수 있�
 - `src/posts.js`, `src/writing/`: 글 목록과 본문
 - `src/components/CaseStudy.jsx`: 사례 두 쪽
 - `src/pages.js`, `src/prerender.jsx`, `tools/prerender.mjs`: 주소마다의 제목과 설명, 본문이 든 HTML
-- `tools/subset-font.py`: 제목 글꼴(고운바탕)을 쓰인 글자만 남겨 다시 만듭니다. 글을 바꾸면 돌립니다
+- `tools/subset-font.py`: 글꼴 두 개(고운바탕, Pretendard)를 쓰인 글자만 남겨 다시 만듭니다. 글을 바꿔 새 글자가 생기면 `npm test` 가 알려 주고, 그때 돌립니다
 - `tools/og.cjs`: 공유할 때 나오는 그림을 다시 만듭니다
 
 ## 색과 글꼴

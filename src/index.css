@@ -1,5 +1,5 @@
-@font-face { font-family: Pretendard; src: url("/fonts/pretendard-variable.woff2") format("woff2"); font-weight: 45 920; font-display: swap; }
-@font-face { font-family: Batang; src: url("/fonts/gowun-batang-site.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Pretendard; src: url("./fonts/pretendard-site.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Batang; src: url("./fonts/gowun-batang-site.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --pink: #f4b9c5; --wine: #6f1023; --pale: #fbe7ea;
   --gap: clamp(20px, 3.4vw, 64px);
@@ -18,6 +18,7 @@ h1, h2, h3, p, li, dt, dd, th, td, figcaption { word-break: keep-all; overflow-w
 ::selection { background: var(--wine); color: var(--pink); }
 .is-wine ::selection { background: var(--pink); color: var(--wine); }
 .is-pink { background: var(--pink); color: var(--wine); }
+.is-pale { background: var(--pale); color: var(--wine); }
 .is-wine { background: var(--wine); color: var(--pink); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 html.is-en #root { visibility: hidden; }
@@ -60,7 +61,7 @@ html.is-en #root { visibility: hidden; }
 .prose, .case { background: var(--pale); }
 .prose { padding: clamp(72px, 12vh, 140px) var(--gap) clamp(90px, 14vh, 170px); }
 .prose > * { max-width: 35em; margin-inline: auto; }
-.prose p, .prose li { font-size: 19px; line-height: 1.86; letter-spacing: -.02em; color: #3f0b16; white-space: pre-line; }
+.prose p, .prose li { font-size: 19px; line-height: 1.86; letter-spacing: -.01em; color: #3f0b16; white-space: pre-line; }
 .prose p + p { margin-top: 1.15em; }
 .prose h2, .prose h3 { font-family: Batang, serif; font-weight: 700; letter-spacing: -.045em; line-height: 1.4; max-width: 35rem; max-width: 665px; }
 .prose h2 { font-size: clamp(27px, 2.5vw, 36px); margin-top: 2.3em; margin-bottom: .75em; }

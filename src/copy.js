@@ -96,7 +96,7 @@ export const COPY = {
       found: "What the postings say",
       heads: ["Developer", "FDE"],
       rows: [["Ask for code review", "20%", "7%"], ["Ask for prototypes", "34%", "65%"]],
-      after: "Pay is about the same as a developer's. It is a different job, not a higher rank, so it is not a better seat for everyone.",
+      after: "Pay is about the same as a developer's. It is a different job, not a higher rank, so it is not a better position for everyone.",
       link: "Read the job-post study",
     },
     write: { title: "Writing" },
