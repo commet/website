@@ -7,23 +7,25 @@
 .line { position: absolute; left: var(--gap); font: 700 clamp(30px, min(3.9vw, 6.6vh), 84px)/1.27 Batang, serif; letter-spacing: -.05em; }
 .line-a { bottom: calc(42svh + 30px); }
 .line-b { top: calc(58svh + 34px); }
-.who { position: absolute; left: var(--gap); top: 100px; font-size: 18px; line-height: 1.6; font-weight: 600; letter-spacing: -.025em; max-width: 30em; text-wrap: balance; }
+.who { position: absolute; left: var(--gap); top: 100px; font-size: clamp(17px, 1.25vw, 24px); line-height: 1.6; font-weight: 600; letter-spacing: -.025em; max-width: 30em; text-wrap: balance; }
 .after { position: absolute; left: var(--gap); top: 24svh; width: min(27em, 42vw); font-size: clamp(17px, 1.35vw, 24px); line-height: 1.7; letter-spacing: -.025em; font-weight: 500; text-wrap: pretty; }
 .after .go { display: block; margin-top: 8px; width: fit-content; }
 
-.top { font-size: clamp(17px, 1.35vw, 24px); font-weight: 600; letter-spacing: -.025em; line-height: 1.5; }
-.face h2 { position: absolute; left: var(--gap); right: var(--gap); top: 50%; translate: 0 -54%; font: 700 clamp(26px, 2.7vw, 54px)/1.3 Batang, serif; letter-spacing: -.045em; }
+.face h2 { font: 700 clamp(26px, 2.7vw, 54px)/1.35 Batang, serif; letter-spacing: -.045em; text-wrap: balance; }
+.face-say dl { position: absolute; left: var(--gap); right: var(--gap); bottom: 88px; }
+.face-say dl > div { display: grid; grid-template-columns: 17% 1fr; align-items: baseline; height: min(19vh, 15vw); font: 700 clamp(20px, 2vw, 40px)/1.2 Batang, serif; letter-spacing: -.045em; }
+.face-say dd b { font-size: clamp(38px, min(5.3vw, 10vh), 112px); letter-spacing: -.06em; margin-right: .08em; }
+.face-say .go { position: absolute; left: var(--gap); bottom: 40px; font-size: clamp(17px, 1.35vw, 24px); }
+.face-pair h2 { position: absolute; left: var(--gap); top: 104px; }
+.is-low h2 { top: auto; bottom: max(24svh, 170px); }
 .ask { display: block; }
-.word { display: block; font-size: clamp(56px, min(17vw, 31vh), 380px); line-height: 1.02; letter-spacing: -.05em; margin: .1em 0 .12em -.04em; }
-.word-long { font-size: clamp(48px, min(11vw, 20vh), 240px); line-height: 1.08; }
-.word-wide { font-size: clamp(48px, min(13vw, 20.5vh), 300px); }
-.face-say h2 { top: 54%; }
-.foot-note { position: absolute; left: var(--gap); right: var(--gap); bottom: 40px; display: flex; justify-content: space-between; align-items: end; gap: 12px 48px; font-size: clamp(16px, 1.3vw, 23px); line-height: 1.62; letter-spacing: -.025em; font-weight: 500; }
-.foot-note p { max-width: 36em; text-wrap: pretty; }
-.foot-note b { display: block; font-weight: 750; }
+.word { display: block; font-size: clamp(56px, min(11vw, 21vh), 260px); line-height: 1.06; letter-spacing: -.055em; margin: .12em 0 0 -.04em; }
+.word-long { font-size: clamp(48px, min(9.4vw, 17.5vh), 220px); line-height: 1.1; }
+.count { position: absolute; z-index: -1; right: 3vw; top: 50%; translate: 0 -53%; font: 700 min(96vh, 50vw)/1 Batang, serif; font-variant-numeric: lining-nums; }
+.foot-note { position: absolute; left: var(--gap); right: var(--gap); bottom: 40px; display: flex; justify-content: space-between; align-items: end; gap: 12px 48px; font-size: clamp(17px, 1.55vw, 28px); line-height: 1.62; letter-spacing: -.025em; font-weight: 500; }
+.foot-note p { max-width: 31em; text-wrap: pretty; }
 .foot-note .go { flex: none; }
 
-.face h2.ask { top: 104px; translate: none; }
 .face table { position: absolute; left: var(--gap); right: var(--gap); top: 50%; translate: 0 -50%; border-collapse: collapse; }
 .face table { width: calc(100% - 2 * var(--gap)); font-family: Batang, serif; }
 .face th { text-align: left; font-size: clamp(18px, 2.3vw, 44px); letter-spacing: -.045em; font-weight: 700; }
@@ -40,19 +42,29 @@
   /* 좁은 화면에서는 글자를 가운데 두고 앞말은 위, 뒷말은 아래에 놓는다. */
   .letter { right: 0; left: 0; width: auto; top: 55%; font-size: min(108vw, 52vh); }
   .line { font-size: clamp(27px, min(7.9vw, 4.4vh), 40px); }
-  .line-a { bottom: auto; top: max(18.5svh, 130px); }
+  .line-a { bottom: auto; top: max(18.5svh, 146px); }
   .line-b { top: auto; bottom: 9svh; }
   .who { font-size: 16px; right: var(--gap); top: 76px; }
   .after { width: auto; right: var(--gap); top: 80px; }
-  .word { font-size: min(20.5vw, 17vh); }
-  .word-wide { font-size: min(14.6vw, 13vh); }
-  .word-long { font-size: min(15.2vw, 13vh); }
-  :lang(en) .word { font-size: min(13.6vw, 13vh); }
+  .word { font-size: min(17.5vw, 13vh); }
+  .word-long { font-size: min(15.2vw, 12vh); }
+  :lang(en) .word { font-size: min(13.6vw, 12vh); }
+  .count { top: auto; right: var(--gap); bottom: 24svh; translate: none; font-size: min(74vw, 38vh); line-height: .9; }
+  .face-pair h2, .face-say h2 { top: 88px; }
+  .is-low h2 { top: auto; bottom: max(29svh, 210px); }
+  .face-say dl { bottom: 76px; }
+  .face-say dl > div { display: block; height: 17.4svh; font-size: 19px; }
+  .face-say dd b { font-size: min(9.2vw, 5vh); line-height: 1.24; }
+  .face-say .go { bottom: 28px; }
   .foot-note { flex-direction: column; align-items: start; bottom: 24px; }
   .face-in { padding-top: 88px; }
   .plain { grid-template-columns: 1fr; row-gap: 48px; }
   .face tbody th, .face tbody tr { display: block; }
-  .face thead { display: none; }
+  .face thead tr { display: flex; }
+  .face thead td { display: none; }
+  .face thead th, .face tbody td { display: inline-block; width: 50%; }
+  .face table { top: auto; bottom: max(27svh, 200px); translate: none; }
+  .face tbody th { padding-top: 14px; }
 }
 @media (max-width: 760px) and (max-height: 700px) {
   .letter { top: 59%; font-size: 43vh; }
