@@ -65,8 +65,6 @@ const content = {
             ["한 일", <>AI가 값을 읽어 <b>원문 근거와 나란히</b> 보여 주고, <b>어긋난 곳만 담당자가</b> 고치고 승인</>],
             ["흐름", <>첨부 판독 → 원문 대조 → 값과 코드 검증 → 기존 주문 확인 → 담당자 승인 → 물류 업무 시스템 KEROL에 주문 생성</>],
           ],
-          image: "/images/fsk/document-review.webp",
-          caption: "원문과 추출한 값을 대조해 불일치를 확인하는 검증 화면",
           state: "주문 연동은 구축과 검증 중",
           metrics: [
             ["90% 이상", "자동 처리율 STP(이전 10%대)"],
@@ -154,8 +152,6 @@ const content = {
             ["What I did", <>AI reads the values and shows them <b>beside the source</b>; <b>operators correct only what does not match</b>, then approve</>],
             ["Flow", <>Read attachments → compare with source → check values and codes → check existing orders → approve → create the order in KEROL, the logistics system</>],
           ],
-          image: "/images/fsk/document-review.webp",
-          caption: "Review screen comparing extracted values with the source",
           state: "Order integration in build and validation",
           metrics: [
             ["90%+", "Straight-through processing (previously 10-20%)"],
@@ -307,7 +303,7 @@ export default function CaseStudy({ id }) {
   return (
     <>
     <article>
-      <Cover tone="wine" title={c.title}>
+      <Cover wide title={c.title}>
         <p>{c.subtitle}</p>
         <p>{c.meta}</p>
       </Cover>
@@ -358,18 +354,14 @@ export default function CaseStudy({ id }) {
                     ? 1306
                     : s.image.includes("control-tower")
                       ? 2336
-                      : s.image.includes("document-review")
-                        ? 2280
-                        : 1348
+                      : 1348
                 }
                 height={
                   s.image.includes("sailing")
                     ? 616
                     : s.image.includes("control-tower")
                       ? 1000
-                      : s.image.includes("document-review")
-                        ? 1280
-                        : 812
+                      : 812
                 }
               />
               <figcaption>

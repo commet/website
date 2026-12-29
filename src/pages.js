@@ -13,8 +13,9 @@ export function pageOf(pathname) {
   const caseId = Object.keys(CASES).find((id) => path === `/case-study/${id}`);
   const post = POSTS.find((p) => path === `/writing/${p.slug}`);
   const title = (kr) => {
-    const site = kr ? "이예찬 | FDE와 AX, 현장에서 배운 것" : "Yaechan Lee | FDE and AX, learned on site";
-    const own = caseId ? caseId.toUpperCase() : post && (kr ? post.title : post.en);
+    const site = kr ? "이예찬" : "Yaechan Lee";
+    if (path === "/") return kr ? "FDE는 고객사에서 무슨 일을 하나요? | 이예찬" : "What does an FDE do inside a client company? | Yaechan Lee";
+    const own = caseId ? { fsk: kr ? "FSK L&S 물류 AX 사례" : "FSK L&S case", strix: kr ? "STRIX 사내 AI 시스템 사례" : "STRIX case" }[caseId] : post && (kr ? post.title : post.en);
     return own ? `${own} | ${site}` : site;
   };
   return { path, caseId, post, title, description: CASES[caseId] || post?.note };

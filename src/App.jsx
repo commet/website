@@ -22,12 +22,12 @@ function Page({ pathname }) {
       <a className="skip-link" href="#main">
         {lang === "kr" ? "본문으로 건너뛰기" : "Skip to content"}
       </a>
-      <Nav page={path} />
-      <main id="main">
+      <Nav />
+      <main id="main" tabIndex={-1}>
         {caseId || post ? (
           <Suspense
             fallback={
-              <div className="route-loading is-pink" role="status">
+              <div className="route-loading" role="status">
                 {lang === "kr"
                   ? "내용을 불러오고 있습니다."
                   : "Loading."}
@@ -39,7 +39,7 @@ function Page({ pathname }) {
         ) : path === "/" ? (
           <Home />
         ) : (
-          <section className="not-found is-pink">
+          <section className="not-found">
             <h1>
               {lang === "kr"
                 ? "이 페이지를 찾을 수 없습니다."

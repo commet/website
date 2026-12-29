@@ -10,14 +10,3 @@ export function blocks(text) {
     return { type: "p", text: part };
   });
 }
-// “1. 제목” 꼴의 작은 제목과 그 아래 문단을 번호로 찾는다.
-export function numbered(text) {
-  const found = {};
-  let now;
-  for (const b of blocks(text)) {
-    if (b.type === "h3") found[parseInt(b.text)] = now = { title: b.text.replace(/^\d+\.\s*/, ""), body: [] };
-    else if (b.type === "h2" || b.type === "hr") now = null;
-    else if (b.type === "p") now?.body.push(b.text);
-  }
-  return found;
-}
