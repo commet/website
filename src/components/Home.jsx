@@ -1,92 +1,141 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../LangContext";
 import { COPY } from "../copy";
 import { POSTS, SHELVES } from "../posts";
-import { Contact, Go, Lines, Link } from "./Site";
+import { startFilm } from "../film";
+import { tie } from "../tie";
+import { Contact, Go, Lines } from "./Site";
 import "./Home.css";
 
-// 글자는 창에 고정하고 색 바탕만 밀어 올린다. 바탕이 지나간 자리에서 말이 바뀐다.
-// 분홍은 처음 들은 말, 와인은 풀어낸 말이다. 같은 색이 잇따르면 경계가 사라져 두 장면의 글이 섞여 보인다.
-function Face({ tone, first, id, name, label, children }) {
+function Film({ c }) {
+  const box = useRef(null);
+  const film = useRef(null);
+  useEffect(() => {
+    const el = box.current;
+    film.current = startFilm({ film: el, canvas: el.querySelector("canvas"), captions: [...el.querySelectorAll(".scene")], steps: [...el.querySelectorAll(".steps button")], words: c.words });
+    return () => film.current.stop();
+  }, [c]);
   return (
-    <section id={id} className={`face is-${tone}${first ? " face-first" : ""}${name ? ` face-${name}` : ""}`} aria-label={label}>
-      <div className="face-in">{children}</div>
+    <div className="film" ref={box}>
+      <div className="pin">
+        <canvas aria-hidden="true" />
+        {c.scenes.map((s, i) => {
+          const Title = i ? "h2" : "h1";
+          return (
+            <div className="scene" key={s.name}>
+              <Title><Lines of={s.title} /></Title>
+              <p>{s.text}</p>
+              {s.hint && <p className="hint">{s.hint}</p>}
+            </div>
+          );
+        })}
+        <nav className="steps" aria-label={c.steps}>
+          {c.scenes.map((s, i) => <button key={s.name} aria-label={s.name} title={s.name} onClick={() => film.current.go(i)}><i /></button>)}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
+function Maps({ c }) {
+  const [on, setOn] = useState(0);
+  const [state, setState] = useState("paused");
+  const video = useRef(null);
+  const toggle = () => (video.current.paused ? video.current.play().catch(() => {}) : video.current.pause());
+  // 화면에 들어오면 재생하고, 나가면 멈춘다. 움직임을 줄인 설정에서는 직접 눌러야 재생한다.
+  useEffect(() => {
+    const v = video.current;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const watch = new IntersectionObserver(([e]) => (!e.isIntersecting ? v.pause() : v.ended || v.play().catch(() => {})), { threshold: 0.4 });
+    watch.observe(v);
+    return () => watch.disconnect();
+  }, [on]);
+  return (
+    <section id="maps" className="maps wide">
+      <h2>{c.title}</h2>
+      <p className="lead">{c.text}</p>
+      <div className="view" tabIndex="0" role="group" aria-label={c.rows[on][0]}>
+        <video key={on} ref={video} src={`/maps/map${on + 1}.mp4`} poster={`/maps/map${on + 1}.webp`} aria-label={c.rows[on][0]} width="1600" height="900" muted playsInline preload="none"
+          onClick={toggle} onPlay={() => setState("playing")} onPause={() => setState("paused")} onEnded={() => setState("ended")} />
+      </div>
+      <p className="play"><span>{c.drag}</span><button onClick={toggle}>{c[state]}</button></p>
+      <ul>
+        {c.rows.map(([title, how], i) => (
+          <li key={title}>
+            <button aria-pressed={i === on} onClick={() => { setOn(i); setState("paused"); }}><b>{title}</b><span>{how}</span></button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
-// 고정된 글자 속 단추로 키보드가 옮겨 가면 그 바탕이 창을 채우는 자리로 간다.
-function useFocusFace(root) {
-  useEffect(() => {
-    const node = root.current;
-    const onFocus = (e) => {
-      const face = e.target.closest(".face");
-      if (!face || !e.target.matches(":focus-visible")) return;
-      const { top, bottom } = face.getBoundingClientRect();
-      if (top > 1 || bottom < window.innerHeight) window.scrollTo({ top: top + window.scrollY, behavior: "instant" });
-    };
-    node.addEventListener("focusin", onFocus);
-    return () => node.removeEventListener("focusin", onFocus);
-  }, [root]);
+
+function Sheets({ c }) {
+  const [done, setDone] = useState({});
+  const copy = async (i, [name, parts]) => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(`${name}\n\n${parts.map((p) => `${p}: `).join("\n")}\n`); } catch { ok = false; }
+    setDone({ i, ok });
+  };
+  return (
+    <section id="sheets" className="sheets">
+      <div className="wide">
+        <h2>{c.title}</h2>
+        <p className="lead">{c.text}</p>
+        <ul>
+          {c.rows.map((r, i) => (
+            <li key={r[0]}>
+              <h3>{r[0]}</h3>
+              <ul>{r[1].map((p) => <li key={p}>{p}</li>)}</ul>
+              <button onClick={() => copy(i, r)} aria-label={`${r[0]}, ${c.copy}`}>{done.i === i ? (done.ok ? c.done : c.fail) : c.copy}</button>
+            </li>
+          ))}
+        </ul>
+        <p className="sr" role="status">{done.i === undefined ? "" : `${c.rows[done.i][0]}, ${done.ok ? c.done : c.fail}`}</p>
+      </div>
+    </section>
+  );
 }
 
 export default function Home() {
   const { lang } = useLang();
   const kr = lang === "kr";
   const c = COPY[lang];
-  const root = useRef(null);
-  useFocusFace(root);
-  const { hero, tongue, pairs, fde } = c;
+  const { real, beliefs, works } = c;
   return (
-    <div ref={root} className="home">
-      <Face tone="pink" first name="a">
-        <h1 className="line line-a"><Lines of={hero.a} /></h1>
-        <p className="who">{hero.who}</p>
-        <b className="letter" aria-hidden="true">A</b>
-      </Face>
-      <Face tone="wine" name="b">
-        <p className="after">{hero.after}<Go href="/writing/interpreter">{hero.link}</Go></p>
-        <p className="line line-b"><Lines of={hero.b} /></p>
-        <b className="letter" aria-hidden="true">B</b>
-      </Face>
+    <div className="home" key={lang}>
+      <Film c={c.film} />
+      <Maps c={c.maps} />
 
-      {[["pink", "from", tongue.said], ["wine", "to", tongue.told]].map(([tone, side, lead]) => (
-        <Face key={side} id={side === "from" ? "language" : undefined} tone={tone} name="say">
-          <h2>{lead}</h2>
-          <dl>
-            {tongue.rows.map(({ [side]: [who, word, tail] }) => (
-              <div key={who}><dt>{who}</dt><dd><b>‘{word}’</b>{tail}</dd></div>
-            ))}
-          </dl>
-          {side === "to" && <Go href="/writing/no-more-reports">{tongue.link}</Go>}
-        </Face>
-      ))}
+      <section className="real wide">
+        <img src="/images/fsk/control-tower.webp" alt={real.alt} width="2336" height="1000" loading="lazy" />
+        <div>
+          <h2>{real.title}</h2>
+          <p>{real.text}</p>
+          <p className="links">{real.links.map(([href, t]) => <Go key={href} href={href}>{t}</Go>)}</p>
+        </div>
+        <div>
+          <table>
+            <thead><tr><td />{real.heads.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+            <tbody>{real.rows.map(([n, a, b]) => <tr key={n}><th scope="row">{n}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+          </table>
+          <p className="note">{real.note}</p>
+        </div>
+      </section>
 
-      {pairs.flatMap(({ id, from, to }) => [["pink", from], ["wine", to]].map(([tone, p]) => (
-        <Face key={p.label} id={p === from ? id : undefined} tone={tone} name={p.count ? "pair" : "pair is-low"}>
-          <h2><span className="ask">{p.label}</span> <span className="word"><Lines of={p.word} /></span></h2>
-          {p.count && <b className="count" aria-hidden="true">{p.count}</b>}
-          <div className="foot-note">
-            <p>{p.body}</p>
-            {p.href && <Go href={p.href}>{p.link}</Go>}
-          </div>
-        </Face>
-      )))}
+      <Sheets c={c.sheets} />
 
-      <Face id="fde" tone="pink" name="pair is-low">
-        <h2><span className="ask">{fde.label}</span> <span className="word word-long"><Lines of={fde.word} /></span></h2>
-        <div className="foot-note"><p>{fde.body}</p></div>
-      </Face>
-      <Face tone="wine" name="pair">
-        <h2 className="ask">{fde.found}</h2>
-        <table>
-          <thead><tr><td /><th scope="col">{fde.heads[0]}</th><th scope="col">{fde.heads[1]}</th></tr></thead>
-          <tbody>{fde.rows.map(([n, a, b]) => <tr key={n}><th scope="row">{n}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
-        </table>
-        <div className="foot-note"><p>{fde.after}</p><Go href="/writing/fde-job-posts">{fde.link}</Go></div>
-      </Face>
+      <section className="say wide">
+        <blockquote>{c.say}</blockquote>
+        <div>
+          <h2>{beliefs.title}</h2>
+          <ul>{beliefs.rows.map((r) => <li key={r}>{r}</li>)}</ul>
+          <Go href="/writing/interpreter">{beliefs.link}</Go>
+        </div>
+      </section>
 
-      <section id="writing" className="plain is-pale">
-        <h2>{c.write.title}</h2>
+      <section id="writing" className="writing wide">
+        <h2>{c.write}</h2>
         <div>
           {SHELVES.map((s) => (
             <section key={s.en}>
@@ -94,20 +143,29 @@ export default function Home() {
               <ul className="titles">
                 {s.slugs.map((slug) => {
                   const p = POSTS.find((x) => x.slug === slug);
-                  return <li key={slug}><a href={`/writing/${slug}`}><b>{kr ? p.title : p.en}</b><span>{kr ? p.note : `${p.noteEn} (in\u00a0Korean)`}</span></a></li>;
+                  return <li key={slug}><a href={`/writing/${slug}`}><b>{kr ? tie(p.title) : p.en}</b><span>{kr ? p.note : `${p.noteEn} (in\u00a0Korean)`}</span></a></li>;
                 })}
               </ul>
             </section>
           ))}
         </div>
       </section>
-      <section id="work" className="plain is-pink">
-        <h2>{c.work.title}</h2>
-        <ul className="titles">{c.work.rows.map(([n, t, href]) => <li key={n}><a href={href}><b>{n}</b><span>{t}</span></a></li>)}</ul>
-      </section>
-      <section id="community" className="plain is-pink">
-        <h2>{c.meet.title}</h2>
-        <ul className="titles">{c.meet.rows.map(([n, t, href]) => <li key={n}>{href ? <Link href={href}><b>{n}</b><span>{t}</span></Link> : <div><b>{n}</b><span>{t}</span></div>}</li>)}</ul>
+
+      <section id="work" className="works wide">
+        <h2>{works.title}</h2>
+        <ul className="shown">
+          {works.shown.map((w) => (
+            <li key={w.name}>
+              <img src={w.img} alt={w.alt} width="1600" height="1000" loading="lazy" />
+              <h3>{w.name}</h3>
+              <p>{w.text}</p>
+              {w.href && <Go href={w.href}>{w.go}</Go>}
+            </li>
+          ))}
+        </ul>
+        <ul className="rows">
+          {works.rows.map(([name, text, href, go]) => <li key={name}><h3>{name}</h3><p>{text}</p><Go href={href}>{go}</Go></li>)}
+        </ul>
       </section>
       <Contact />
     </div>
